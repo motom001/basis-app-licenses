@@ -55,6 +55,13 @@ function shell(lang, page, { title, description, main, script = false }, stamps)
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escape(title)}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:image" content="https://basis-app.de/social/basis-app-licenses-${lang}.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${address[lang]}">
 <link rel="alternate" hreflang="de" href="${address.de}">
 <link rel="alternate" hreflang="en" href="${address.en}">
