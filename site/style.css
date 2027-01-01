@@ -158,6 +158,23 @@ html {
   border-radius: 5px;
 }
 
+/* How many parts, in front of the licence. */
+.chip b {
+  margin-inline-end: 4px;
+  padding-inline-end: 7px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  border-inline-end: 1px solid var(--tone-allowed);
+}
+
+.chip--beside b {
+  border-color: var(--tone-beside);
+}
+
+.chip--other b {
+  border-color: var(--tone-other);
+}
+
 .chip--beside {
   border-color: var(--tone-beside);
   box-shadow: inset 4px 0 0 var(--tone-beside);

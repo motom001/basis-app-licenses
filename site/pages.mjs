@@ -106,11 +106,15 @@ function bar(names) {
 const legend = (t) =>
   `<ul class="legend">${each(Object.entries(t.groups), ([id, label]) => `<li><i class="tone-${id}"></i>${escape(label)}</li>`)}</ul>`;
 
+/** The name of a licence, without brackets around the whole of it. */
+const nameOf = (licence, t) => licence?.replace(/^\(([^()]*)\)$/u, "$1") || t.noLicence;
+
+/** The number first and set apart, or "Apache-2.0 2" reads like a version. */
 const chips = (names, t) =>
-  `<ul class="chips">${each(names, ({ licence, count, group }) => `<li class="chip chip--${tone(group)}">${escape(licence || t.noLicence)} <b>${count}</b></li>`)}</ul>`;
+  `<ul class="chips">${each(names, ({ licence, count, group }) => `<li class="chip chip--${tone(group)}"><b>${count} ×</b> ${escape(nameOf(licence, t))}</li>`)}</ul>`;
 
 const licenceOf = (part, t) =>
-  `<span class="chip chip--${tone(part.group)}">${escape(part.licence || t.noLicence)}</span>`;
+  `<span class="chip chip--${tone(part.group)}">${escape(nameOf(part.licence, t))}</span>`;
 
 /** The houses of the family as piles of layers, all on the same ground. */
 function street({ shown, ground }, t) {
