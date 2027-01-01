@@ -12,7 +12,7 @@
     "check": "node --test scripts/*.test.mjs site/*.test.mjs"
   },
   "devDependencies": {
-    "@basis-app/licenses": "0.0.1-next.202701011558",
+    "@basis-app/licenses": "0.0.1-next.202701011818",
     "@basis-app/ui": "0.11.1-next.202701011558"
   }
 }

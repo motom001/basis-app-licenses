@@ -1,5 +1,5 @@
 /** Makes the HTML of every page. What is in it comes from model.mjs and sources.mjs, every word from texts.mjs. */
-import { BASE_REASONS, groupOf } from "@basis-app/licenses";
+import { BASE_REASONS, groupOf, kindOf } from "@basis-app/licenses";
 import { BASE } from "./apps.mjs";
 import { LAYERS, lockedOf, topsOf, treeOf } from "./model.mjs";
 import { PLATFORMS } from "./registry.mjs";
@@ -17,7 +17,14 @@ const escape = (text) =>
 const each = (list, make) => list.map(make).join("\n");
 const fileOf = (page) => (page === "index" ? "" : `${page}.html`);
 const anchor = (text) => text.replace(/[^\w.@-]+/gu, "-");
-const tone = (group) => (["allowed", "beside"].includes(group) ? group : "other");
+/** From harmless to not at all; each has its colour and its sign, the same everywhere. */
+const TONES = ["permissive", "weak", "strong", "never", "none", "unknown"];
+/** The kind of a licence. The old BSD ones are permissive, but stand only beside an app: they go with the weak. */
+const tone = (licence) => {
+  const kind = kindOf(licence ?? "");
+  return kind === "permissive" && groupOf(licence) !== "allowed" ? "weak" : kind;
+};
+const sign = (id) => `<i class="sign sign--${id}" aria-hidden="true"></i>`;
 const quiet = (text) => `<p class="quiet">${escape(text)}</p>`;
 
 const size = (bytes, lang) => {
@@ -97,24 +104,35 @@ const section = (id, heading, lead, body, level = 2) => {
 
 /** How much of a layer stands under which kind of licence. */
 function bar(names) {
-  const sums = { allowed: 0, beside: 0, other: 0 };
-  for (const { group, count } of names) sums[tone(group)] += count;
+  const sums = Object.fromEntries(TONES.map((id) => [id, 0]));
+  for (const { licence, count } of names) sums[tone(licence)] += count;
   const parts = Object.entries(sums).filter(([, count]) => count > 0);
   return `<span class="bar" aria-hidden="true">${parts.map(([id, count]) => `<i class="tone-${id}" style="flex-grow: ${count}"></i>`).join("")}</span>`;
 }
 
-const legend = (t) =>
-  `<ul class="legend">${each(Object.entries(t.groups), ([id, label]) => `<li><i class="tone-${id}"></i>${escape(label)}</li>`)}</ul>`;
+/** What the colours mean: the usual three, and of the others those that are there. */
+function legend(names, t) {
+  const there = new Set(["permissive", "weak", "strong", ...names.map(({ licence }) => tone(licence))]);
+  const shown = TONES.filter((id) => there.has(id));
+  return `<ul class="legend">${each(shown, (id) => `<li><span class="key tone-${id}">${sign(id)}</span>${escape(t.kinds[id].name)}: ${escape(t.kinds[id].short)}</li>`)}<li><a href="./#rule">${escape(t.legendLink)}</a></li></ul>`;
+}
 
 /** The name of a licence, without brackets around the whole of it. */
 const nameOf = (licence, t) => licence?.replace(/^\(([^()]*)\)$/u, "$1") || t.noLicence;
 
 /** The number first and set apart, or "Apache-2.0 2" reads like a version. */
 const chips = (names, t) =>
-  `<ul class="chips">${each(names, ({ licence, count, group }) => `<li class="chip chip--${tone(group)}"><b>${count} ×</b> ${escape(nameOf(licence, t))}</li>`)}</ul>`;
+  `<ul class="chips">${each(names, ({ licence, count }) => `<li>${chip(licence, t, `${count} ×`)}</li>`)}</ul>`;
+
+/** A licence, with the colour and the sign of its kind in front. */
+export function chip(licence, t, count = "") {
+  const id = tone(licence);
+  const { name, short } = t.kinds[id];
+  return `<span class="chip chip--${id}" title="${escape(`${name}: ${short}`)}"><b>${sign(id)}${escape(count)}</b><span>${escape(nameOf(licence, t))}</span></span>`;
+}
 
 const licenceOf = (part, t) =>
-  `<span class="chip chip--${tone(part.group)}">${escape(nameOf(part.licence, t))}</span>`;
+  chip(part.licence, t);
 
 /** The houses of the family as piles of layers, all on the same ground. */
 function street({ shown, ground }, t) {
@@ -131,7 +149,7 @@ function street({ shown, ground }, t) {
   const { parts, licences: names } = ground.layers.base;
   return `<div class="street"><ul class="piles">${each(shown, pile)}</ul>
   <a class="layer layer--base" href="base.html"><span><b>${parts.length}</b> ${escape(t.layers.base[0])}: ${escape(t.layers.base[1])}</span>${bar(names)}</a></div>
-  ${legend(t)}`;
+  ${legend([...names, ...shown.flatMap(({ layers }) => LAYERS.flatMap((id) => layers[id].licences))], t)}`;
 }
 
 /** The layers of one image, each with its licences. */
@@ -144,7 +162,7 @@ const pileOf = (layers, t) =>
     ${chips(layers[id].licences, t)}
   </li>`,
   )}</ol>
-  ${legend(t)}`;
+  ${legend(LAYERS.flatMap((id) => layers[id].licences), t)}`;
 
 /** What is said about a part besides who needs it. */
 function reasonOf(part, lang) {
@@ -183,7 +201,7 @@ function table({ parts, list }, lang) {
   const t = texts[lang];
   const row = (part) => {
     const needed = part.neededBy.map((key) => parts.get(key).name);
-    const words = [part.name, part.version, part.licence, t.layers[part.layer][0]].join(" ");
+    const words = [part.name, part.version, part.licence, t.kinds[tone(part.licence)].name, t.layers[part.layer][0]].join(" ");
     const why = [...new Set(needed)].join(", ");
     const reason = reasonOf(part, lang);
     return `<tr data-words="${escape(words.toLowerCase())}">
@@ -365,7 +383,7 @@ function modulesPage({ family, shown }, lang) {
       "",
       t.modulesHeading,
       t.modulesLead,
-      `<ul class="rows">${each(ids, one)}</ul>${legend(t)}`,
+      `<ul class="rows">${each(ids, one)}</ul>${legend([...parts.values()], t)}`,
       1,
     ),
   };
@@ -456,14 +474,20 @@ function startPage(data, lang) {
         1,
       ),
       section("apps", t.layersHeading, t.layersLead, street(data, t) + asOf(data.made, lang)),
-      section("origin", t.originHeading, t.originLead, origin(data, lang)),
+
       section(
         "rule",
         t.ruleHeading,
         t.ruleLead,
-        `<ul class="rows">${each(t.rule, ([name, list, where]) => `<li><div><h3>${escape(name)}</h3>${quiet(list)}</div><p>${escape(where)}</p></li>`)}</ul>
+        `<ul class="rows rule">${each(TONES, (id) => {
+          const { name, list, asks, rule } = t.kinds[id];
+          return `<li><div><h3><span class="key tone-${id}">${sign(id)}</span>${escape(name)}</h3>${quiet(list)}</div><div><p><strong>${escape(rule)}</strong></p><p>${escape(asks)}</p></div></li>`;
+        })}</ul>
+  <h3 class="ba-site-h3">${escape(t.whyHeading)}</h3>
+  <dl class="why">${each(t.whyRule, ([what, because]) => `<div><dt>${escape(what)}</dt><dd>${escape(because)}</dd></div>`)}</dl>
   ${quiet(t.ruleNote)}<p><a href="${links.guide[lang]}">${escape(t.guide)}</a></p>`,
       ),
+      section("origin", t.originHeading, t.originLead, origin(data, lang)),
       section(
         "texts",
         t.textsHeading,

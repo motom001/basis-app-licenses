@@ -89,21 +89,78 @@ html {
   outline-offset: 2px;
 }
 
-/* Kinds of licence: in bars, legend and labels. */
+/* Kinds of licence, from green to red: in bars, legend and labels. Each has a sign too, so colour is never alone. */
 :root {
-  --tone-allowed: #6fa3cf;
-  --tone-beside: #e8a33d;
-  --tone-other: #98a2b2;
+  --tone-permissive: #5fc48d;
+  --tone-weak: #f3d250;
+  --tone-strong: #f2913f;
+  --tone-never: #f47c75;
+  --tone-none: #f47c75;
+  --tone-unknown: #aab4c2;
 }
 
-.tone-allowed {
-  background: var(--tone-allowed);
+.tone-permissive {
+  background: var(--tone-permissive);
 }
-.tone-beside {
-  background: var(--tone-beside);
+.tone-weak {
+  background: var(--tone-weak);
 }
-.tone-other {
-  background: var(--tone-other);
+.tone-strong {
+  background: var(--tone-strong);
+}
+.tone-never {
+  background: var(--tone-never);
+}
+.tone-none {
+  background: var(--tone-none);
+}
+.tone-unknown {
+  background: var(--tone-unknown);
+}
+
+/* A circle that fills up the further a licence reaches; the rest are characters. */
+.sign {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 10px;
+  text-align: center;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+}
+.sign--weak {
+  background: linear-gradient(90deg, currentcolor 50%, transparent 50%);
+}
+.sign--strong {
+  background: currentcolor;
+}
+:is(.sign--never, .sign--none, .sign--unknown) {
+  border: 0;
+}
+.sign--never::before {
+  content: "×";
+}
+.sign--none::before {
+  content: "!";
+}
+.sign--unknown::before {
+  content: "?";
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 8px;
+  flex: none;
+  color: #10151d;
+  border-radius: 4px;
 }
 
 .bar {
@@ -130,14 +187,6 @@ html {
   list-style: none;
 }
 
-.legend i {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-inline-end: 8px;
-  border-radius: 3px;
-}
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -148,42 +197,80 @@ html {
 }
 
 .chip {
-  display: inline-block;
-  padding: 1px 8px;
+  display: inline-flex;
   color: var(--ba-ink);
   font-size: 0.8125rem;
   font-weight: 400;
   background: var(--ba-surface);
-  border: 1px solid var(--tone-allowed);
+  border: 1px solid var(--tone);
   border-radius: 5px;
+  overflow: hidden;
 }
 
-/* How many parts, in front of the licence. */
+/* The kind, and in the layers how many parts. */
 .chip b {
-  margin-inline-end: 4px;
-  padding-inline-end: 7px;
-  font-size: 0.9375rem;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  color: #10151d;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  border-inline-end: 1px solid var(--tone-allowed);
+  background: var(--tone);
 }
 
-.chip--beside b {
-  border-color: var(--tone-beside);
+.chip > span {
+  padding: 1px 8px;
+  overflow-wrap: anywhere;
 }
 
-.chip--other b {
-  border-color: var(--tone-other);
+.chip--permissive {
+  --tone: var(--tone-permissive);
+}
+.chip--weak {
+  --tone: var(--tone-weak);
+}
+.chip--strong {
+  --tone: var(--tone-strong);
+}
+.chip--never {
+  --tone: var(--tone-never);
+}
+.chip--none {
+  --tone: var(--tone-none);
+}
+.chip--unknown {
+  --tone: var(--tone-unknown);
 }
 
-.chip--beside {
-  border-color: var(--tone-beside);
-  box-shadow: inset 4px 0 0 var(--tone-beside);
-  padding-inline-start: 11px;
+.legend li,
+.rule h3 {
+  display: flex;
+  align-items: center;
 }
 
-.chip--other {
-  border-style: dashed;
-  border-color: var(--tone-other);
+.rule p {
+  margin: 0;
+}
+
+.rule p + p {
+  margin-top: 4px;
+}
+
+.why {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 24px 40px;
+  margin: 0;
+}
+
+.why dt {
+  font-weight: 700;
+}
+
+.why dd {
+  margin: 4px 0 0;
 }
 
 /* The layers, darker the deeper they lie, as on basis-app.de. */
