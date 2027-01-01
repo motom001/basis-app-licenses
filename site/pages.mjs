@@ -68,7 +68,7 @@ function shell(lang, page, { title, description, main, script = false }, stamps)
 ${main}
 </main>
 <footer class="ba-site-footer"><div class="ba-site-wrap">
-  <div><p class="ba-site-brand">basis-app</p><p class="footer__note">${escape(t.footNote)}</p></div>
+  <div><p class="ba-site-brand">basis-app</p><p class="footer__note">${escape(t.belongs[0])}<a class="footer__family" href="${links.family[lang]}">${escape(t.belongs[1])}</a>${escape(t.belongs[2])}</p><p class="footer__note">${escape(t.footNote)}</p></div>
   <div><h2>${escape(t.footFamily)}</h2><ul>
     <li><a href="${links.family[lang]}">${escape(t.site)}</a></li>
     <li><a href="${links.apt}">${escape(t.apt)}</a></li>

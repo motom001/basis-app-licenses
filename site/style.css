@@ -531,6 +531,10 @@ html {
   font-size: 0.875rem;
 }
 
+.ba-site .ba-site-footer .footer__family {
+  text-decoration: underline;
+}
+
 @media (max-width: 760px) {
   /* It scrolls away: two rows are too much of a small screen. */
   .ba-site-header {
