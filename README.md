@@ -9,6 +9,7 @@ The source code of the free software that is in the images of the [basis-app](ht
 ## What is in it
 
 - **[Releases](https://github.com/motom001/basis-app-licenses/releases):** one for each source and version, such as `busybox-1.38.0-r13`. It holds the original archive, the recipe Alpine Linux builds it with, the patches, and check sums.
+- **[licenses.basis-app.de](https://licenses.basis-app.de/):** the page for it, made from `site/`. It shows every app layer by layer, which part needs which, the licences, the software list (SBOM) of each image, and these sources. The licence texts on it lie in `texts/`.
 - **`images.json`:** the images that are looked into.
 - **`scripts/`:** what looks into them and collects the sources.
 
@@ -30,6 +31,8 @@ Once a day a workflow reads the package database of Alpine in every layer of eac
 - The sources are kept for Alpine packages. npm packages already bring their source or name where it is.
 
 Which licences the family accepts, and why, is in [basis-app](https://github.com/motom001/basis-app/blob/main/docs/guides/licenses.md).
+
+The page is made again after each daily run and after each change of `site/`. It reads the software list each published image carries, and the `package-lock.json` of the commit the image was built from. Which images it shows stands in `site/apps.mjs`. `npm ci && npm run build` makes it in `dist/`.
 
 ## Licence
 

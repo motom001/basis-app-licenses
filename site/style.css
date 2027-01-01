@@ -1,0 +1,586 @@
+/* licenses.basis-app.de, after tokens.css and web.css of @basis-app/ui. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.ba-site p {
+  margin: 0;
+}
+
+.ba-site a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.ba-site-title,
+.ba-site-h2 {
+  text-wrap: balance;
+}
+
+.quiet {
+  color: var(--ba-muted);
+  font-size: 0.9375rem;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ba-site .ba-site-nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* The three answers, as plain columns. */
+.answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 28px 48px;
+  margin: 20px 0 0;
+}
+
+.answers dt {
+  margin-bottom: 6px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.answers dd {
+  margin: 0;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.search input {
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  min-height: 48px;
+  padding: 0 14px;
+  color: var(--ba-ink);
+  font: inherit;
+  background: var(--ba-surface);
+  border: 1px solid var(--ba-input-border);
+  border-radius: 10px;
+}
+
+.search input:focus-visible {
+  outline: 2px solid var(--ba-accent);
+  outline-offset: 2px;
+}
+
+/* Kinds of licence: in bars, legend and labels. */
+:root {
+  --tone-allowed: #6fa3cf;
+  --tone-beside: #e8a33d;
+  --tone-other: #98a2b2;
+}
+
+.tone-allowed {
+  background: var(--tone-allowed);
+}
+.tone-beside {
+  background: var(--tone-beside);
+}
+.tone-other {
+  background: var(--tone-other);
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.bar i {
+  min-width: 4px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  color: var(--ba-muted);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 8px;
+  border-radius: 3px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  color: var(--ba-ink);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  background: var(--ba-surface);
+  border: 1px solid var(--tone-allowed);
+  border-radius: 5px;
+}
+
+.chip--beside {
+  border-color: var(--tone-beside);
+  box-shadow: inset 4px 0 0 var(--tone-beside);
+  padding-inline-start: 11px;
+}
+
+.chip--other {
+  border-style: dashed;
+  border-color: var(--tone-other);
+}
+
+/* The layers, darker the deeper they lie, as on basis-app.de. */
+.layer {
+  color: #ffffff;
+  background: var(--layer);
+}
+
+.layer--own {
+  --layer: #34709f;
+}
+.layer--packages {
+  --layer: #2d6396;
+}
+.layer--modules {
+  --layer: #25537e;
+}
+.layer--system {
+  --layer: #1d4366;
+}
+.layer--base {
+  --layer: #15334e;
+}
+
+/* All apps next to each other on one ground. */
+.piles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pile ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pile h3 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+}
+
+.pile .layer,
+.street > .layer {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.pile .layer b,
+.street > .layer b {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pile .layer--empty {
+  display: none;
+}
+
+.ba-site .street > .layer {
+  display: block;
+  margin-top: 12px;
+  color: #ffffff;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.ba-site .street > .layer:hover span {
+  text-decoration: underline;
+}
+
+@media (min-width: 1000px) {
+  .piles {
+    grid-template-rows: auto repeat(4, auto);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px 8px;
+  }
+
+  .pile,
+  .pile ul {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+  }
+
+  .pile ul {
+    grid-row: span 4;
+  }
+
+  .pile h3 {
+    align-self: end;
+  }
+
+  .pile .layer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pile .layer b {
+    display: block;
+  }
+
+  /* Nothing of its own here: the pile goes on down to the ground. */
+  .pile .layer--empty {
+    display: block;
+    background: var(--layer);
+    opacity: 0.25;
+  }
+
+  .ba-site .street > .layer {
+    margin-top: 2px;
+    padding-block: 18px;
+  }
+}
+
+/* The layers of one app, with their licences. */
+.tower {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tower .layer {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 90px minmax(0, 1fr);
+  gap: 8px 28px;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.tower h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.tower p {
+  font-size: 0.9375rem;
+}
+
+.tower__count {
+  font-weight: 700;
+}
+
+/* What needs what */
+.tree,
+.tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree ul {
+  margin-inline-start: 7px;
+  padding-inline-start: 20px;
+  border-inline-start: 2px solid var(--ba-line-strong);
+}
+
+.tree li {
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+
+.tree li:target > details > summary,
+.tree li:target > .node {
+  background: var(--ba-accent-soft);
+}
+
+.tree summary {
+  cursor: pointer;
+}
+
+.tree summary:focus-visible {
+  outline: 2px solid var(--ba-accent);
+  outline-offset: 2px;
+}
+
+.tree .node .quiet {
+  margin-inline-start: 8px;
+}
+
+.tree .count {
+  margin-inline-start: 8px;
+  color: var(--ba-muted);
+  font-size: 0.8125rem;
+}
+
+.tree .count::before {
+  content: "+";
+}
+
+.version {
+  color: var(--ba-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* All parts */
+.parts {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.parts :is(th, td) {
+  padding: 10px 24px 10px 0;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ba-line);
+  overflow-wrap: anywhere;
+}
+
+/* All from one layer: nothing to say about it. */
+.parts--one :is(th, td):nth-child(3) {
+  display: none !important;
+}
+
+.parts tbody th {
+  font-weight: 600;
+}
+
+.parts .reason {
+  display: block;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--ba-muted);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin: 0;
+  padding-inline-start: 1.4em;
+}
+
+.steps li::marker {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.steps p {
+  max-width: 680px;
+  margin-block: 4px 12px;
+}
+
+.steps pre {
+  margin: 0;
+  padding: 14px 18px;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #15334e;
+  border-radius: var(--ba-radius);
+}
+
+.steps pre:focus-visible {
+  outline: 2px solid var(--ba-accent);
+  outline-offset: 2px;
+}
+
+.prose {
+  max-width: 680px;
+}
+
+/* Lists of rows: sources, modules, rule, files. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ba-line-strong);
+}
+
+.rows > li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 6px 40px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--ba-line-strong);
+}
+
+.rows h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.rows .quiet {
+  overflow-wrap: anywhere;
+}
+
+.versions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versions li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.versions a {
+  padding-block: 4px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.texts {
+  columns: 2 340px;
+  column-gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.texts li {
+  break-inside: avoid;
+}
+
+.texts a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+.footer__note {
+  max-width: 320px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 760px) {
+  /* It scrolls away: two rows are too much of a small screen. */
+  .ba-site-header {
+    position: static;
+  }
+
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  .ba-site .ba-site-nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .ba-site-header__end {
+    margin-inline-start: auto;
+  }
+
+  .rows > li,
+  .tower .layer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .parts thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .parts tr,
+  .parts :is(th, td) {
+    display: block;
+  }
+
+  .parts tr {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--ba-line-strong);
+  }
+
+  .parts :is(th, td) {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .parts td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--ba-muted);
+  }
+}

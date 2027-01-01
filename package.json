@@ -1,0 +1,18 @@
+{
+  "name": "basis-app-licenses",
+  "private": true,
+  "description": "The page licenses.basis-app.de; the sources themselves are the releases of this repository",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "check": "node --test scripts/*.test.mjs site/*.test.mjs"
+  },
+  "devDependencies": {
+    "@basis-app/licenses": "0.0.1-next.202701011558",
+    "@basis-app/ui": "0.11.1-next.202701011558"
+  }
+}

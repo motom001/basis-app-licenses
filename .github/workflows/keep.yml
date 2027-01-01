@@ -36,3 +36,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUBLISH: ${{ github.event_name != 'pull_request' && '--publish' || '' }}
         run: node scripts/keep.mjs $PUBLISH
+
+  # The page lists the sources, so it is made again after every run, also when a source could not be found.
+  site:
+    name: Site
+    needs: keep
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml

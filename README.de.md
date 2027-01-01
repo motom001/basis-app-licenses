@@ -9,6 +9,7 @@ Der Quellcode der freien Software, die in den Images der [Basis-App](https://git
 ## Was steckt drin?
 
 - **[Releases](https://github.com/motom001/basis-app-licenses/releases):** eines für jede Quelle und Version, etwa `busybox-1.38.0-r13`. Darin liegen das Originalarchiv, das Rezept, nach dem Alpine Linux es baut, die Patches und Prüfsummen.
+- **[licenses.basis-app.de](https://licenses.basis-app.de/):** die Webseite dazu, sie entsteht aus `site/`. Sie zeigt jede App Schicht für Schicht, welcher Teil welchen braucht, die Lizenzen, die Stückliste (SBOM) jedes Images und diese Quellen. Die Lizenztexte darauf liegen in `texts/`.
 - **`images.json`:** die Images, in die hineingesehen wird.
 - **`scripts/`:** was hineinsieht und die Quellen einsammelt.
 
@@ -30,6 +31,8 @@ Einmal am Tag liest ein Workflow die Paketliste von Alpine in jeder Schicht jede
 - Vorgehalten werden die Quellen der Alpine-Pakete. npm-Pakete bringen ihren Quellcode schon mit oder nennen, wo er liegt.
 
 Welche Lizenzen die Familie annimmt und warum, steht in der [Basis-App](https://github.com/motom001/basis-app/blob/main/docs/guides/licenses.de.md).
+
+Die Webseite entsteht nach jedem täglichen Lauf und nach jeder Änderung an `site/` neu. Sie liest die Stückliste, die jedes veröffentlichte Image mitbringt, und die `package-lock.json` des Commits, aus dem es gebaut wurde. Welche Images sie zeigt, steht in `site/apps.mjs`. `npm ci && npm run build` erstellt sie in `dist/`.
 
 ## Lizenz
 
