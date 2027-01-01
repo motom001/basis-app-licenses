@@ -2,6 +2,7 @@
   "docker.io/library/node:26-alpine",
   "docker.io/library/node:24-alpine",
   "ghcr.io/motom001/basis-app-demo:next",
+  "ghcr.io/motom001/basis-app-node:26",
   "ghcr.io/motom001/basis-app-showcase:next",
   "ghcr.io/motom001/custoshome:next",
   "ghcr.io/motom001/dms:latest",
