@@ -61,7 +61,7 @@ function shell(lang, page, { title, description, main, script = false }, stamps)
 <a class="ba-site-skip" href="#content">${escape(t.skip)}</a>
 <header class="ba-site-header"><div class="ba-site-wrap ba-site-header__bar">
   <a class="ba-site-brand" href="./"><img src="${root}${stamps["logo.svg"]}" alt="" width="32" height="32">${escape(t.brand)}</a>
-  <nav class="ba-site-nav" aria-label="${escape(t.navLabel)}">${nav.join("")}</nav>
+  <nav class="ba-site-nav" aria-label="${escape(t.navLabel)}">${nav.join("")}<a href="${links.family[lang]}">basis-app.de</a></nav>
   <div class="ba-site-header__end"><div class="ba-site-language" role="group" aria-label="${escape(t.language)}">${language.join("")}</div></div>
 </div></header>
 <main id="content">
@@ -71,6 +71,7 @@ ${main}
   <div><p class="ba-site-brand">basis-app</p><p class="footer__note">${escape(t.footNote)}</p></div>
   <div><h2>${escape(t.footFamily)}</h2><ul>
     <li><a href="${links.family[lang]}">${escape(t.site)}</a></li>
+    <li><a href="${links.apt}">${escape(t.apt)}</a></li>
     <li><a href="${links.releases}">${escape(t.releases)}</a></li>
     <li><a href="${links.repository}">${escape(t.repository)}</a></li>
     <li><a href="${links.support}">${escape(t.support)}</a></li>

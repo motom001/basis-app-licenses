@@ -2,6 +2,7 @@
 
 const github = "https://github.com/motom001/";
 export const links = {
+  apt: "https://apt.basis-app.de/",
   releases: `${github}basis-app-licenses/releases`,
   repository: `${github}basis-app-licenses`,
   support: "https://github.com/sponsors/motom001",
@@ -287,6 +288,7 @@ export const texts = {
     mail: "kontakt@basis-app.de",
     footFamily: "Basis-App",
     site: "Webseite der Familie",
+    apt: "Pakete für Debian",
     releases: "Alle Quellen auf GitHub",
     repository: "Diese Seite auf GitHub",
     support: "Projekt unterstützen",
@@ -456,6 +458,7 @@ export const texts = {
     mail: "contact@basis-app.de",
     footFamily: "basis-app",
     site: "Website of the family",
+    apt: "Packages for Debian",
     releases: "All sources on GitHub",
     repository: "This page on GitHub",
     support: "Support the project",

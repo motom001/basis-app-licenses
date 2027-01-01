@@ -87,6 +87,22 @@ test("reads packages, licences and needs from a software list", () => {
   assert.deepEqual(parts[0].needs, ["apk:musl@1.2.6-r9"]);
 });
 
+test("mends licences a list has torn into words, and leaves out what is no package", () => {
+  const licences = partsOf({
+    packages: [
+      part("apk", "a", "1", "Domain AND Public"),
+      part("apk", "b", "1", "0BSD AND AND AND GPL-2.0-or-later AND Public-Domain"),
+      part("apk", "c", "1", "MIT AND (ISC OR Zlib)"),
+      part("npm", "d/es6", "UNKNOWN", "NOASSERTION"),
+    ],
+  }).map((one) => one.licence);
+  assert.deepEqual(licences, [
+    "Public-Domain",
+    "0BSD AND GPL-2.0-or-later AND Public-Domain",
+    "MIT AND (ISC OR Zlib)",
+  ]);
+});
+
 test("follows the lockfile the way Node.js looks for packages, without what is only for tests", () => {
   const { parts, starts } = lockedOf(LOCK);
   assert.deepEqual(starts, ["npm:app@1.0.0"]);

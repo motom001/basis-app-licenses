@@ -8,9 +8,20 @@ import { groupOf } from "@basis-app/licenses";
 export const LAYERS = ["own", "packages", "modules", "system", "base"];
 
 /** What the software list cannot tell, looked at by hand. */
-const KNOWN = { node: "MIT" };
+// The two npm packages name it in an old form ("licenses") that lists leave out.
+const KNOWN = { node: "MIT", buildcheck: "MIT", "cpu-features": "MIT" };
 
 const named = (licence) => (!licence || /^(?:NOASSERTION|NONE)$/u.test(licence) ? "" : licence);
+/** Alpine writes some licences with spaces; lists tear those into words and sort them. */
+function mended(licence) {
+  const words = licence.split(/\s+/u).filter((word) => word !== "AND");
+  const torn = / AND AND |^AND /u.test(licence) || words.includes("Domain");
+  if (!torn || /[()]|\bOR\b/u.test(licence)) return licence;
+  const whole = words.includes("Domain")
+    ? [...words.filter((word) => !["Public", "Domain"].includes(word)), "Public-Domain"]
+    : words;
+  return whole.join(" AND ");
+}
 const isInstalled = (path) => /(?:^|\/)node_modules\//u.test(path);
 
 /** Packages of a software list (SPDX): Alpine, npm and programs found as files. */
@@ -30,9 +41,11 @@ export function partsOf(sbom) {
     const kind = /^pkg:([^/]+)\//u.exec(purl?.referenceLocator ?? "")?.[1];
     if (!kind || ["oci", "docker", "github"].includes(kind)) continue;
     const { name, versionInfo: version = "" } = one;
+    // A package.json without a version only marks a folder inside another package.
+    if (kind === "npm" && (!version || version === "UNKNOWN")) continue;
     const key = `${kind}:${name}@${version}`;
     const licence =
-      readable(one.licenseDeclared) || readable(one.licenseConcluded) || KNOWN[name] || "";
+      mended(readable(one.licenseDeclared) || readable(one.licenseConcluded)) || KNOWN[name] || "";
     if (!parts.has(key)) parts.set(key, { key, kind, name, version, licence, needs: [] });
     byId.set(one.SPDXID, parts.get(key));
   }
@@ -132,7 +145,7 @@ export function describe({ sbom, lock, start, base }) {
     if (!same && one.platform) continue;
     parts.set(one.key, {
       ...one,
-      licence: one.licence || same?.licence || (one.own ? "Apache-2.0" : ""),
+      licence: one.licence || same?.licence || KNOWN[one.name] || (one.own ? "Apache-2.0" : ""),
       where: same || one.own ? "image" : "page",
     });
   }

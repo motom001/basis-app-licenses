@@ -20,7 +20,7 @@ export const apps = [
   app("domusarca", "DomusArca", "domusarca", "domusarca:next"),
   app("domusvigil", "DomusVigil", "domusvigil", "domusvigil:next"),
   app("custoshome", "CustosHome", "custoshome", "custoshome:next"),
-  app("domusvox", "DomusVox", "domusvox", "domusvox:latest", {
+  app("domusvox", "DomusVox", "domusvox", "domusvox:next", {
     start: ["packages/hub", "packages/wall"],
   }),
 ];
