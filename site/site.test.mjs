@@ -7,6 +7,7 @@ import { BASE_REASONS } from "@basis-app/licenses";
 import { apps } from "./apps.mjs";
 import { build } from "./build.mjs";
 import { describe, lockedOf, partsOf, treeOf } from "./model.mjs";
+import { chip } from "./pages.mjs";
 import { commitOf } from "./registry.mjs";
 import { programsOf } from "./sources.mjs";
 import { licences, modules, reasons, texts } from "./texts.mjs";
@@ -197,4 +198,16 @@ test("every link within the pages leads somewhere", () => {
     assert.match(readFileSync(join(folder, `en/${page}.html`), "utf8"), /As of 2 January 2027 at 04:30 UTC/u);
   }
   rmSync(folder, { recursive: true });
+});
+
+test("every kind of licence has its own colour, the same on each page", () => {
+  const html = (licence) => chip(licence, texts.de);
+  assert.match(html("Apache-2.0"), /chip--permissive/u);
+  assert.match(html("MPL-2.0 AND MIT"), /chip--weak/u);
+  assert.match(html("GPL-2.0-only"), /chip--strong.*Hartes Copyleft/u);
+  assert.match(html("AGPL-3.0-only"), /chip--never/u);
+  assert.match(html(""), /chip--none.*nicht angegeben/u);
+  assert.match(html("SEE LICENSE IN X.md"), /chip--unknown/u);
+  // Permissive, but not allowed inside our own code.
+  assert.match(html("BSD-4-Clause"), /chip--weak/u);
 });
