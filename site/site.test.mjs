@@ -95,6 +95,7 @@ test("mends licences a list has torn into words, and leaves out what is no packa
       part("apk", "b", "1", "0BSD AND AND AND GPL-2.0-or-later AND Public-Domain"),
       part("apk", "c", "1", "MIT AND (ISC OR Zlib)"),
       part("npm", "d/es6", "UNKNOWN", "NOASSERTION"),
+      part("npm", "transport", "0.0.1", "NOASSERTION"),
     ],
   }).map((one) => one.licence);
   assert.deepEqual(licences, [
@@ -210,4 +211,10 @@ test("every kind of licence has its own colour, the same on each page", () => {
   assert.match(html("SEE LICENSE IN X.md"), /chip--unknown/u);
   // Permissive, but not allowed inside our own code.
   assert.match(html("BSD-4-Clause"), /chip--weak/u);
+});
+
+test("takes the named licence when the other choice is only a file", () => {
+  const sbom = { packages: [part("npm", "a", "1", "(MIT OR SEE LICENSE IN FREE.md)")] };
+  const [one] = describe({ sbom }).list;
+  assert.deepEqual([one.licence, one.group], ["MIT", "allowed"]);
 });

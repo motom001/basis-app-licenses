@@ -11,6 +11,12 @@ export const LAYERS = ["own", "packages", "modules", "system", "base"];
 // The two npm packages name it in an old form ("licenses") that lists leave out.
 const KNOWN = { node: "MIT", buildcheck: "MIT", "cpu-features": "MIT" };
 
+/** A file for the tests of pino, which npm installs along; not a package of its own. */
+const NO_PACKAGE = new Set(["npm:transport@0.0.1"]);
+
+/** "MIT OR SEE LICENSE IN …" leaves the choice: the licence that has a name is taken. */
+const chosen = (licence) => licence.replace(/^\(?([\w.+-]+) OR SEE LICENSE IN [^\s()]+\)?$/u, "$1");
+
 const named = (licence) => (!licence || /^(?:NOASSERTION|NONE)$/u.test(licence) ? "" : licence);
 /** Alpine writes some licences with spaces; lists tear those into words and sort them. */
 function mended(licence) {
@@ -44,6 +50,7 @@ export function partsOf(sbom) {
     // A package.json without a version only marks a folder inside another package.
     if (kind === "npm" && (!version || version === "UNKNOWN")) continue;
     const key = `${kind}:${name}@${version}`;
+    if (NO_PACKAGE.has(key)) continue;
     const licence =
       mended(readable(one.licenseDeclared) || readable(one.licenseConcluded)) || KNOWN[name] || "";
     if (!parts.has(key)) parts.set(key, { key, kind, name, version, licence, needs: [] });
@@ -151,6 +158,7 @@ export function describe({ sbom, lock, start, base }) {
   }
   for (const part of parts.values()) {
     part.layer = layerOf(part, baseNames);
+    part.licence = chosen(part.licence);
     part.group = groupOf(part.licence);
     part.needs = part.needs.filter((key) => parts.has(key));
     part.neededBy = [];
