@@ -1,0 +1,38 @@
+name: Keep
+
+# Looks once a day into the images of the family and keeps the source of every part whose licence asks for it.
+# A pull request collects and checks the same, without publishing.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [images.json, "scripts/**", .github/workflows/keep.yml]
+  pull_request:
+    paths: [images.json, "scripts/**", .github/workflows/keep.yml]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Publishing never cancels.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  keep:
+    name: Keep the sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # makes the releases; a pull request publishes nothing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test scripts/*.test.mjs
+      - name: Collect what is missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name != 'pull_request' && '--publish' || '' }}
+        run: node scripts/keep.mjs $PUBLISH
