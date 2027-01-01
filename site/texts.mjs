@@ -182,6 +182,9 @@ export const texts = {
     unsure: "Der genaue Stand des Codes war nicht zu erkennen, daher zeigt der Baum den neuesten.",
     download: "Stückliste herunterladen",
     downloadNote: "Format SPDX 2.3 (JSON), wie sie beim Bauen des Images entstanden ist.",
+    scannedNote:
+      "Format SPDX 2.3 (JSON). Dieses Image bringt keine eigene Stückliste mit, daher haben wir sie mit Syft aus dem fertigen Image erstellt.",
+    formatNote: "Format SPDX 2.3 (JSON), je eine für amd64 und arm64.",
     pageNote:
       "Was in die Webseite der App eingebaut ist, fehlt in der Stückliste. Unten ist es mit aufgeführt.",
     howto: "Stückliste selbst erstellen oder prüfen",
@@ -211,7 +214,7 @@ export const texts = {
     sbomSteps: [
       [
         "Aus dem Image holen",
-        "Jedes unserer Images bringt seine Stückliste mit. Docker zeigt sie, ohne das Image herunterzuladen. Für einen Raspberry Pi nimm linux/arm64.",
+        "Die meisten unserer Images bringen ihre Stückliste mit. Docker zeigt sie, ohne das Image herunterzuladen. Für einen Raspberry Pi nimm linux/arm64.",
         `docker buildx imagetools inspect {image} --format '{{ json (index .SBOM "linux/amd64").SPDX }}' > {id}.spdx.json`,
       ],
       [
@@ -348,6 +351,9 @@ export const texts = {
     unsure: "The exact state of the code could not be told, so the tree shows the newest.",
     download: "Download the software list",
     downloadNote: "Format SPDX 2.3 (JSON), as made when the image was built.",
+    scannedNote:
+      "Format SPDX 2.3 (JSON). This image brings no software list of its own, so we made this one with Syft from the finished image.",
+    formatNote: "Format SPDX 2.3 (JSON), one each for amd64 and arm64.",
     pageNote:
       "What is built into the web page of the app is missing from the software list. Below it is included.",
     howto: "Make or check a software list yourself",
@@ -377,7 +383,7 @@ export const texts = {
     sbomSteps: [
       [
         "Take it from the image",
-        "Each of our images brings its software list. Docker shows it without downloading the image. For a Raspberry Pi take linux/arm64.",
+        "Most of our images bring their software list. Docker shows it without downloading the image. For a Raspberry Pi take linux/arm64.",
         `docker buildx imagetools inspect {image} --format '{{ json (index .SBOM "linux/amd64").SPDX }}' > {id}.spdx.json`,
       ],
       [

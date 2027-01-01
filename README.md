@@ -32,7 +32,7 @@ Once a day a workflow reads the package database of Alpine in every layer of eac
 
 Which licences the family accepts, and why, is in [basis-app](https://github.com/motom001/basis-app/blob/main/docs/guides/licenses.md).
 
-The page is made again after each daily run and after each change of `site/`. It reads the software list each published image carries, and the `package-lock.json` of the commit the image was built from. Which images it shows stands in `site/apps.mjs`. `npm ci && npm run build` makes it in `dist/`.
+The page is made again after each daily run and after each change of `site/`. It reads the software list each published image carries, or makes one with Syft, and the `package-lock.json` of the commit the image was built from. Which images it shows stands in `site/apps.mjs`. `npm ci && npm run build` makes it in `dist/`.
 
 ## Licence
 

@@ -32,7 +32,7 @@ Einmal am Tag liest ein Workflow die Paketliste von Alpine in jeder Schicht jede
 
 Welche Lizenzen die Familie annimmt und warum, steht in der [Basis-App](https://github.com/motom001/basis-app/blob/main/docs/guides/licenses.de.md).
 
-Die Webseite entsteht nach jedem täglichen Lauf und nach jeder Änderung an `site/` neu. Sie liest die Stückliste, die jedes veröffentlichte Image mitbringt, und die `package-lock.json` des Commits, aus dem es gebaut wurde. Welche Images sie zeigt, steht in `site/apps.mjs`. `npm ci && npm run build` erstellt sie in `dist/`.
+Die Webseite entsteht nach jedem täglichen Lauf und nach jeder Änderung an `site/` neu. Sie liest die Stückliste, die ein veröffentlichtes Image mitbringt, oder erstellt sie mit Syft, und die `package-lock.json` des Commits, aus dem es gebaut wurde. Welche Images sie zeigt, steht in `site/apps.mjs`. `npm ci && npm run build` erstellt sie in `dist/`.
 
 ## Lizenz
 
