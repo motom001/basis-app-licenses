@@ -475,6 +475,16 @@ html {
   outline-offset: 2px;
 }
 
+.as-of {
+  margin-block-start: 8px;
+}
+
+.origin {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
 .prose {
   max-width: 680px;
 }
@@ -499,6 +509,11 @@ html {
   margin: 0;
   font-size: 1.125rem;
   overflow-wrap: anywhere;
+}
+
+.rows h4 {
+  margin: 0;
+  font-size: 1rem;
 }
 
 .rows .quiet {

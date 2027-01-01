@@ -206,17 +206,55 @@ const downloads = (id, { sboms }, lang) => {
   );
 };
 
-function facts({ id, image, source, repository }, lang) {
-  const t = texts[lang];
-  const date = new Date(image.built).toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", {
+const dayOf = (date, lang) =>
+  new Date(date).toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", {
     dateStyle: "long",
     timeZone: "UTC",
   });
-  const code = `https://github.com/${repository}${image.commit ? `/tree/${image.commit}` : ""}`;
+
+/** When the pages were made, in the time people read it in. */
+const asOf = (made, lang, id = "#origin") => {
+  const t = texts[lang];
+  const when = new Date(made).toLocaleString(lang === "de" ? "de-DE" : "en-GB", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: lang === "de" ? "Europe/Berlin" : "UTC",
+  });
+  return `<p class="quiet as-of">${escape(t.asOf(when))} <a href="${id}">${escape(t.originLink)}</a></p>`;
+};
+
+const codeOf = (repository, commit) =>
+  `<a href="https://github.com/${escape(repository)}${commit ? `/tree/${escape(commit)}` : ""}">${escape(repository)}${commit ? ` @ ${escape(commit.slice(0, 7))}` : ""}</a>`;
+
+/** Where the numbers come from: the steps, and the image and the code behind each app. */
+function origin({ shown, ground }, lang) {
+  const t = texts[lang];
+  const rows = [
+    { name: t.layers.base[0], source: BASE, repository: "motom001/basis-app", image: ground.image },
+    ...shown.map(({ app, image }) => ({
+      name: app.name,
+      source: app.image,
+      repository: app.repository,
+      image,
+    })),
+  ];
+  return `<ol class="steps">${each(t.originSteps, ([name, text]) => `<li><h3 class="ba-site-h3">${escape(name)}</h3><p>${escape(text)}</p></li>`)}</ol>
+  <h3 class="ba-site-h3">${escape(t.originData)}</h3>
+  <ul class="rows">${each(
+    rows,
+    ({ name, source, repository, image }) => `<li><div><h4>${escape(name)}</h4>${quiet(`${t.built} ${dayOf(image.built, lang)}`)}</div>
+  <div class="origin"><code>${escape(source)}</code><span>${codeOf(repository, image.commit)}</span><span class="quiet">${escape(image.scanned ? t.madeHere : t.fromImage)}</span></div></li>`,
+  )}</ul>
+  ${quiet(t.originNote)}
+  <p><a href="${links.runs}">${escape(t.runs)}</a> · <a href="${links.repository}/tree/main/site">${escape(t.program)}</a></p>`;
+}
+
+function facts({ id, image, source, repository }, lang) {
+  const t = texts[lang];
   return `<dl class="facts">
     <div><dt>${escape(t.image)}</dt><dd><code>${escape(source)}</code></dd></div>
-    <div><dt>${escape(t.built)}</dt><dd>${escape(date)}</dd></div>
-    <div><dt>${escape(t.code)}</dt><dd><a href="${escape(code)}">${escape(repository)}${image.commit ? ` @ ${image.commit.slice(0, 7)}` : ""}</a></dd></div>
+    <div><dt>${escape(t.built)}</dt><dd>${escape(dayOf(image.built, lang))}</dd></div>
+    <div><dt>${escape(t.code)}</dt><dd>${codeOf(repository, image.commit)}</dd></div>
   </dl>
   ${image.commit || id === "base" ? "" : quiet(t.unsure)}
   <div class="ba-site-buttons">${each(downloads(id, image, lang), (href, index) => `<a class="ba-site-button${index ? "" : " ba-site-button--primary"}" href="${href}" download>${escape(t.download)} (${href.split(".").at(-3)})</a>`)}</div>
@@ -224,7 +262,7 @@ function facts({ id, image, source, repository }, lang) {
   <p><a href="sbom.html">${escape(t.howto)}</a></p>`;
 }
 
-function appPage(one, lang) {
+function appPage(one, lang, made) {
   const t = texts[lang];
   const { app, image, parts, layers, starts } = one;
   const inTree = new Set();
@@ -258,7 +296,7 @@ function appPage(one, lang) {
         "layers",
         t.inside(app.name),
         "",
-        `${pileOf(layers, t)}<p><a href="base.html">${escape(t.baseLink)}</a></p>`,
+        `${pileOf(layers, t)}${asOf(made, lang, "./#origin")}<p><a href="base.html">${escape(t.baseLink)}</a></p>`,
       ),
       section(
         "tree",
@@ -275,7 +313,7 @@ function appPage(one, lang) {
   };
 }
 
-function basePage({ image, parts, list, layers }, lang) {
+function basePage({ image, parts, list, layers }, lang, made) {
   const t = texts[lang];
   return {
     title: `${t.baseHeading}: ${t.title}`,
@@ -289,7 +327,7 @@ function basePage({ image, parts, list, layers }, lang) {
         facts({ id: "base", image, source: BASE, repository: "motom001/basis-app" }, lang),
         1,
       ),
-      section("layers", t.treeBase, "", pileOf(layers, t)),
+      section("layers", t.treeBase, "", pileOf(layers, t) + asOf(made, lang, "./#origin")),
       section("tree", t.treeHeading, t.treeLead, tree(parts, topsOf(parts, list), lang, "t")),
       section("parts", t.listHeading, "", table({ parts, list }, lang)),
     ].join("\n"),
@@ -417,7 +455,8 @@ function startPage(data, lang) {
         `<dl class="answers">${each(t.answers, ([question, answer]) => `<div><dt>${escape(question)}</dt><dd>${escape(answer)}</dd></div>`)}</dl>`,
         1,
       ),
-      section("apps", t.layersHeading, t.layersLead, street(data, t)),
+      section("apps", t.layersHeading, t.layersLead, street(data, t) + asOf(data.made, lang)),
+      section("origin", t.originHeading, t.originLead, origin(data, lang)),
       section(
         "rule",
         t.ruleHeading,
@@ -440,11 +479,11 @@ function startPage(data, lang) {
 export function pages(data) {
   const make = {
     index: (lang) => startPage(data, lang),
-    base: (lang) => basePage(data.ground, lang),
+    base: (lang) => basePage(data.ground, lang, data.made),
     modules: (lang) => modulesPage(data, lang),
     sources: (lang) => sourcesPage(data, lang),
     sbom: (lang) => sbomPage(data, lang),
-    ...Object.fromEntries(data.shown.map((one) => [one.app.id, (lang) => appPage(one, lang)])),
+    ...Object.fromEntries(data.shown.map((one) => [one.app.id, (lang) => appPage(one, lang, data.made)])),
   };
   return Object.entries(make).flatMap(([id, page]) =>
     ["de", "en"].map((lang) => [

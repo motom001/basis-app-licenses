@@ -5,6 +5,7 @@ export const links = {
   apt: "https://apt.basis-app.de/",
   releases: `${github}basis-app-licenses/releases`,
   repository: `${github}basis-app-licenses`,
+  runs: `${github}basis-app-licenses/actions/workflows/keep.yml`,
   support: "https://github.com/sponsors/motom001",
   guide: {
     de: "https://basis-app.de/handbuch/licenses.html",
@@ -161,6 +162,35 @@ export const texts = {
     layersHeading: "Jede App, Schicht für Schicht",
     layersLead:
       "Unten liegt immer Node.js auf Alpine Linux. Darüber kommen die Module der Basis-App, Pakete von anderen und ganz oben ihr eigener Code. Wähle eine App, um alles darin zu sehen.",
+    asOf: (when) => `Stand: ${when} Uhr. Die Übersicht erneuert sich jeden Tag von selbst.`,
+    originLink: "So entsteht sie",
+    originHeading: "So entsteht diese Übersicht",
+    originLead:
+      "Ein Programm auf GitHub baut sie jeden Tag neu, ohne dass jemand etwas einträgt. Es sieht in die Images, die du auch selbst herunterlädst.",
+    originSteps: [
+      [
+        "Image ansehen",
+        "Das Programm holt zu jeder App die Stückliste ihres veröffentlichten Images. Darin stehen alle installierten Teile mit Version und Lizenz. Bringt ein Image keine mit, erstellt Syft sie aus dem Image.",
+      ],
+      [
+        "Code dazunehmen",
+        "Was in die Webseite einer App eingebaut ist, fehlt in der Stückliste. Es kommt aus der Paketliste (package-lock.json) genau des Standes, aus dem das Image gebaut wurde; ist er nicht zu erkennen, aus dem neuesten. Daraus stammt auch, welches Paket welches andere braucht.",
+      ],
+      [
+        "Einordnen",
+        "Jede Lizenz wird mit der Regel der Familie verglichen. Daher kommen die Farben. Die Angaben zur Lizenz stammen von den Herstellern der Teile; wofür ein Teil gebraucht wird, haben wir dazugeschrieben.",
+      ],
+      [
+        "Veröffentlichen",
+        "Lässt sich etwas nicht lesen, bleibt die bisherige Seite stehen. Dann ist das Datum unter der Übersicht älter als einen Tag.",
+      ],
+    ],
+    originData: "Woraus dieser Stand entstanden ist",
+    originNote: "Gezählt sind die Teile der Images für amd64. Die Stücklisten gibt es auch für arm64.",
+    fromImage: "Stückliste aus dem Image",
+    madeHere: "Stückliste mit Syft erstellt",
+    runs: "Protokoll der täglichen Läufe",
+    program: "Das Programm dahinter",
     layers: {
       own: ["Eigener Code", "Was wir für diese App schreiben"],
       packages: ["Pakete anderer", "JavaScript-Pakete von npm"],
@@ -332,6 +362,35 @@ export const texts = {
     layersHeading: "Every app, layer by layer",
     layersLead:
       "At the bottom there is always Node.js on Alpine Linux. Above it come the modules of basis-app, packages by others, and its own code on top. Choose an app to see everything in it.",
+    asOf: (when) => `As of ${when} UTC. The overview renews itself every day.`,
+    originLink: "How it is made",
+    originHeading: "How this overview is made",
+    originLead:
+      "A program on GitHub builds it anew every day, without anybody typing anything in. It looks into the same images you download.",
+    originSteps: [
+      [
+        "Look into the image",
+        "For each app the program reads the software list of its published image. It names every installed part with version and licence. When an image brings none, Syft makes it from the image.",
+      ],
+      [
+        "Add the code",
+        "What is built into the web page of an app is missing from the software list. It comes from the package list (package-lock.json) of exactly the state the image was built from, or of the newest when that cannot be told. That list also says which package needs which.",
+      ],
+      [
+        "Sort",
+        "Every licence is compared with the rule of the family. That gives the colours. The licences are those the makers of the parts state; what a part is needed for is written by us.",
+      ],
+      [
+        "Publish",
+        "When something cannot be read, the page stays as it was. Then the date below the overview is more than a day old.",
+      ],
+    ],
+    originData: "What this state was made from",
+    originNote: "Counted are the parts of the images for amd64. The software lists are there for arm64 too.",
+    fromImage: "Software list from the image",
+    madeHere: "Software list made with Syft",
+    runs: "Log of the daily runs",
+    program: "The program behind it",
     layers: {
       own: ["Own code", "What we write for this app"],
       packages: ["Packages by others", "JavaScript packages from npm"],
