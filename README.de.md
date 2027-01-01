@@ -1,0 +1,34 @@
+# basis-app-licenses
+
+[English](README.md) · **Deutsch**
+
+Der Quellcode der freien Software, die in den Images der [Basis-App](https://github.com/motom001/basis-app)-Familie steckt und deren Lizenz das verlangt.
+
+## Was steckt drin?
+
+- **[Releases](https://github.com/motom001/basis-app-licenses/releases):** eines für jede Quelle und Version, etwa `busybox-1.38.0-r13`. Darin liegen das Originalarchiv, das Rezept, nach dem Alpine Linux es baut, die Patches und Prüfsummen.
+- **`images.json`:** die Images, in die hineingesehen wird.
+- **`scripts/`:** was hineinsieht und die Quellen einsammelt.
+
+## Wofür ist es?
+
+Die Apps der Familie stehen unter Apache-2.0. Ihre Images bauen auf Alpine Linux auf, und das bringt Programme unter anderen Lizenzen mit, etwa BusyBox unter der GPL. Wer so ein Programm weitergibt, muss auch seinen Quellcode anbieten. Hier bleibt er, auch wenn sich die ursprüngliche Stelle ändert oder verschwindet.
+
+## Wann brauchst du es?
+
+- **Wenn du den Quellcode** eines Teils aus einem unserer Images willst: Sieh in der App nach seiner Version (Werkbank, Versionen) und öffne das Release mit diesem Namen.
+- **Wenn du eines unserer Images selbst weitergibst:** Dann musst du diese Quellen ebenfalls anbieten.
+- **Nicht,** um eine App zu benutzen. Von hier muss nichts installiert werden.
+
+## So funktioniert es
+
+Einmal am Tag liest ein Workflow die Paketliste von Alpine in jeder Schicht jedes Images, für amd64 und arm64. Was seinen Quellcode verlangt (GPL, LGPL, MPL, EPL, CDDL) und noch nicht hier liegt, wird eingesammelt, gegen die Prüfsummen im Rezept geprüft und veröffentlicht. Ist eine Quelle nicht zu finden, schlägt der Lauf fehl und nennt sie.
+
+- Ein Release behält seinen Namen und seine Dateien. Gelöscht wird es erst, wenn kein Image es mehr braucht, und nur von einem Menschen.
+- Vorgehalten werden die Quellen der Alpine-Pakete. npm-Pakete bringen ihren Quellcode schon mit oder nennen, wo er liegt.
+
+Welche Lizenzen die Familie annimmt und warum, steht in der [Basis-App](https://github.com/motom001/basis-app/blob/main/docs/guides/licenses.de.md).
+
+## Lizenz
+
+Skripte und Texte dieses Repositorys stehen unter [Apache-2.0](LICENSE). Die Archive in den Releases sind Werke anderer, jedes unter seiner eigenen Lizenz; das Release nennt sie.
