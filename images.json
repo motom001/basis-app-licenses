@@ -1,0 +1,16 @@
+[
+  "docker.io/library/node:26-alpine",
+  "docker.io/library/node:24-alpine",
+  "ghcr.io/motom001/basis-app-demo:next",
+  "ghcr.io/motom001/basis-app-showcase:next",
+  "ghcr.io/motom001/custoshome:next",
+  "ghcr.io/motom001/dms:latest",
+  "ghcr.io/motom001/dms:stabil",
+  "ghcr.io/motom001/dms-komplett:latest",
+  "ghcr.io/motom001/dms-komplett:stabil",
+  "ghcr.io/motom001/domusarca:next",
+  "ghcr.io/motom001/domuspagina:next",
+  "ghcr.io/motom001/domusvigil:next",
+  "ghcr.io/motom001/domusvox:latest",
+  "ghcr.io/motom001/domusvox:next"
+]
