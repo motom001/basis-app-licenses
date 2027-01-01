@@ -75,7 +75,7 @@ export function build(folder, { base, images, family, releases }) {
       if (sboms[platform])
         writeFileSync(
           join(folder, "sbom", `${id}.${platform}.spdx.json`),
-          `${JSON.stringify(sboms[platform], null, 1)}\n`,
+          `${JSON.stringify(sboms[platform])}\n`,
         );
   return { ground, shown };
 }
@@ -88,7 +88,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const links = list.filter((one) => one.layer !== "own" && one.neededBy.length > 0).length;
     const open = list.filter((one) => !["allowed", "beside"].includes(one.group));
     console.log(
-      `${name}: ${counts.join(", ")}; ${links} needed by another; commit ${image.commit || "unknown"}`,
+      `${name}: ${counts.join(", ")}; ${links} needed by another; commit ${image.commit || "unknown"}; list ${image.scanned ? "made here" : "from the image"}`,
     );
     for (const one of open) console.log(`  not in the rule: ${one.key} (${one.licence || "none"})`);
   };

@@ -215,7 +215,7 @@ function facts({ id, image, source, repository }, lang) {
   </dl>
   ${image.commit || id === "base" ? "" : quiet(t.unsure)}
   <div class="ba-site-buttons">${each(downloads(id, image, lang), (href, index) => `<a class="ba-site-button${index ? "" : " ba-site-button--primary"}" href="${href}" download>${escape(t.download)} (${href.split(".").at(-3)})</a>`)}</div>
-  ${quiet(id === "base" ? t.downloadNote : `${t.downloadNote} ${t.pageNote}`)}
+  ${quiet([image.scanned ? t.scannedNote : t.downloadNote, id === "base" ? "" : t.pageNote].join(" ").trim())}
   <p><a href="sbom.html">${escape(t.howto)}</a></p>`;
 }
 
@@ -384,7 +384,7 @@ function sbomPage({ shown, ground }, lang) {
             )
               .map((href) => `<a href="${href}" download>${href.split("/").at(-1)}</a>`)
               .join("")}</p></li>`,
-        )}</ul>${quiet(t.downloadNote)}`,
+        )}</ul>${quiet(t.formatNote)}`,
         1,
       ),
       section(
