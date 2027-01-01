@@ -52,7 +52,7 @@ export async function collect() {
   };
 }
 
-export function build(folder, { base, images, family, releases }) {
+export function build(folder, { base, images, family, releases, made = new Date() }) {
   const programs = programsOf(releases);
   if (programs.length === 0) throw new Error("No release holds a source: the page would be empty.");
   const ground = { image: base, ...describe({ sbom: base.sboms.amd64 }) };
@@ -63,7 +63,7 @@ export function build(folder, { base, images, family, releases }) {
   }));
   rmSync(folder, { recursive: true, force: true });
   for (const part of ["en", "sbom"]) mkdirSync(join(folder, part), { recursive: true });
-  for (const [path, html] of pages({ ground, shown, family, programs, stamps }))
+  for (const [path, html] of pages({ ground, shown, family, programs, stamps, made }))
     writeFileSync(join(folder, path), html);
   for (const [name, path] of Object.entries(FILES)) copyFileSync(path, join(folder, name));
   cpSync(at("../texts"), join(folder, "texts"), { recursive: true });
