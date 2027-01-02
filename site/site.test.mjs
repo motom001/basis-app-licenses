@@ -239,13 +239,16 @@ test("the header is that of the family, in its order, and the language switch st
     de: ["Webseite", "Handbuch", "Vorführung", "Quellcode"],
     en: ["Website", "Manual", "Showcase", "Source code"],
   };
+  const start = { de: "", en: "en/" };
   for (const lang of ["de", "en"]) {
-    const header = site.header({ lang, path: "", languages: { de: "", en: "en/" } });
+    const header = site.header({ lang, path: start[lang], languages: start });
     const nav = header.slice(header.indexOf("<nav"), header.indexOf("</nav>"));
     assert.deepEqual(
       [...nav.matchAll(/>([^<>]+)<\/a>/gu)].map(([, text]) => text),
       order[lang],
     );
     assert.match(header, /ba-site-brand__part/u);
+    // The logo leads to the start page of this site, "Website" to basis-app.de.
+    assert.match(header, /class="ba-site-brand" href="\.\/"/u);
   }
 });
