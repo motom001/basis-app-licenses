@@ -6,19 +6,9 @@ export const links = {
   releases: `${github}basis-app-licenses/releases`,
   repository: `${github}basis-app-licenses`,
   runs: `${github}basis-app-licenses/actions/workflows/keep.yml`,
-  support: "https://github.com/sponsors/motom001",
   guide: {
     de: "https://basis-app.de/handbuch/licenses.html",
     en: "https://basis-app.de/en/handbook/licenses.html",
-  },
-  family: { de: "https://basis-app.de/", en: "https://basis-app.de/en/" },
-  notice: {
-    de: "https://basis-app.de/impressum.html",
-    en: "https://basis-app.de/en/legal-notice.html",
-  },
-  privacy: {
-    de: "https://basis-app.de/datenschutz.html",
-    en: "https://basis-app.de/en/privacy.html",
   },
 };
 
@@ -134,9 +124,7 @@ export const texts = {
       "Welche freie Software in den Apps der Basis-App-Familie steckt, unter welchen Lizenzen, und ihr Quellcode zum Herunterladen.",
     heading: "Lizenzen und Quellcode",
     lead: "In den Apps der Basis-App-Familie steckt auch freie Software von anderen. Hier steht, was es ist, unter welcher Lizenz, und hier liegt ihr Quellcode.",
-    brand: "Lizenzen",
-    skip: "Zum Inhalt",
-    language: "Sprache",
+    chip: "Lizenzen",
     nav: {
       index: "Übersicht",
       base: "Grundlage",
@@ -144,7 +132,6 @@ export const texts = {
       sources: "Quellcode",
       sbom: "Stücklisten",
     },
-    navLabel: "Seiten",
     answers: [
       [
         "Darf ich die Apps nutzen?",
@@ -186,7 +173,8 @@ export const texts = {
       ],
     ],
     originData: "Woraus dieser Stand entstanden ist",
-    originNote: "Gezählt sind die Teile der Images für amd64. Die Stücklisten gibt es auch für arm64.",
+    originNote:
+      "Gezählt sind die Teile der Images für amd64. Die Stücklisten gibt es auch für arm64.",
     fromImage: "Stückliste aus dem Image",
     madeHere: "Stückliste mit Syft erstellt",
     runs: "Protokoll der täglichen Läufe",
@@ -358,15 +346,8 @@ export const texts = {
     missing: "Fehlt hier etwas oder stimmt etwas nicht?",
     write: "Schreib uns",
     mail: "kontakt@basis-app.de",
-    belongs: ["Diese Seite gehört zur ", "Basis-App-Familie", "."],
-    footFamily: "Basis-App",
-    site: "Webseite der Familie",
     apt: "Pakete für Debian",
     releases: "Alle Quellen auf GitHub",
-    repository: "Diese Seite auf GitHub",
-    support: "Projekt unterstützen",
-    notice: "Impressum",
-    privacy: "Datenschutz",
     footNote:
       "Die Archive sind Werke anderer, jedes unter seiner eigenen Lizenz. Texte und Skripte dieser Seite: Apache-2.0.",
   },
@@ -376,9 +357,7 @@ export const texts = {
       "Which free software is in the apps of the basis-app family, under which licences, and its source code to download.",
     heading: "Licences and source code",
     lead: "The apps of the basis-app family also hold free software by others. This page says what it is and under which licence, and keeps its source code.",
-    brand: "Licences",
-    skip: "Skip to content",
-    language: "Language",
+    chip: "Licences",
     nav: {
       index: "Overview",
       base: "Base",
@@ -386,7 +365,6 @@ export const texts = {
       sources: "Source code",
       sbom: "Software lists",
     },
-    navLabel: "Pages",
     answers: [
       [
         "May I use the apps?",
@@ -428,7 +406,8 @@ export const texts = {
       ],
     ],
     originData: "What this state was made from",
-    originNote: "Counted are the parts of the images for amd64. The software lists are there for arm64 too.",
+    originNote:
+      "Counted are the parts of the images for amd64. The software lists are there for arm64 too.",
     fromImage: "Software list from the image",
     madeHere: "Software list made with Syft",
     runs: "Log of the daily runs",
@@ -600,15 +579,8 @@ export const texts = {
     missing: "Is something missing or wrong?",
     write: "Write to us",
     mail: "contact@basis-app.de",
-    belongs: ["This site belongs to the ", "basis-app family", "."],
-    footFamily: "basis-app",
-    site: "Website of the family",
     apt: "Packages for Debian",
     releases: "All sources on GitHub",
-    repository: "This page on GitHub",
-    support: "Support the project",
-    notice: "Legal notice",
-    privacy: "Privacy policy",
     footNote:
       "The archives are the work of others, each under its own licence. Texts and scripts of this page: Apache-2.0.",
   },

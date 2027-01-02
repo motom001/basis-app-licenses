@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { BASE_REASONS } from "@basis-app/licenses";
 import { apps } from "./apps.mjs";
 import { build } from "./build.mjs";
+import { site } from "./frame.mjs";
 import { describe, lockedOf, partsOf, treeOf } from "./model.mjs";
 import { chip } from "./pages.mjs";
 import { commitOf } from "./registry.mjs";
@@ -177,7 +178,13 @@ test("every link within the pages leads somewhere", () => {
     ),
   };
   const images = apps.map((app) => ({ app: { ...app, start: undefined }, image, lock: LOCK }));
-  build(folder, { base: image, images, family, releases: [release("1.38.0-r13")], made: "2027-01-02T04:30:00Z" });
+  build(folder, {
+    base: image,
+    images,
+    family,
+    releases: [release("1.38.0-r13")],
+    made: "2027-01-02T04:30:00Z",
+  });
   const ids = (html) => new Set([...html.matchAll(/ id="([^"]+)"/gu)].map(([, id]) => id));
   for (const page of ["index", "base", "modules", "sources", "sbom", ...apps.map(({ id }) => id)])
     for (const path of [`${page}.html`, `en/${page}.html`]) {
@@ -189,14 +196,22 @@ test("every link within the pages leads somewhere", () => {
         const [file, id] = href.split("#");
         const target = join(folder, dirname(path), file.split("?")[0]);
         if (file) assert.ok(existsSync(target), `${path}: ${href}`);
-        const there = file ? readFileSync(file.endsWith("/") ? join(target, "index.html") : target, "utf8") : html;
+        const there = file
+          ? readFileSync(file.endsWith("/") ? join(target, "index.html") : target, "utf8")
+          : html;
         if (id) assert.ok(ids(there).has(id), `${path}: ${href}`);
       }
     }
   // Each overview says when it was made, in the time of its readers.
   for (const page of ["index", "base", apps[0].id]) {
-    assert.match(readFileSync(join(folder, `${page}.html`), "utf8"), /Stand: 2\. Januar 2027 um 05:30 Uhr/u);
-    assert.match(readFileSync(join(folder, `en/${page}.html`), "utf8"), /As of 2 January 2027 at 04:30 UTC/u);
+    assert.match(
+      readFileSync(join(folder, `${page}.html`), "utf8"),
+      /Stand: 2\. Januar 2027 um 05:30 Uhr/u,
+    );
+    assert.match(
+      readFileSync(join(folder, `en/${page}.html`), "utf8"),
+      /As of 2 January 2027 at 04:30 UTC/u,
+    );
   }
   rmSync(folder, { recursive: true });
 });
@@ -217,4 +232,20 @@ test("takes the named licence when the other choice is only a file", () => {
   const sbom = { packages: [part("npm", "a", "1", "(MIT OR SEE LICENSE IN FREE.md)")] };
   const [one] = describe({ sbom }).list;
   assert.deepEqual([one.licence, one.group], ["MIT", "allowed"]);
+});
+
+test("the header is that of the family, in its order, and the language switch stays on the page", () => {
+  const order = {
+    de: ["Webseite", "Handbuch", "Vorführung", "Quellcode"],
+    en: ["Website", "Manual", "Showcase", "Source code"],
+  };
+  for (const lang of ["de", "en"]) {
+    const header = site.header({ lang, path: "", languages: { de: "", en: "en/" } });
+    const nav = header.slice(header.indexOf("<nav"), header.indexOf("</nav>"));
+    assert.deepEqual(
+      [...nav.matchAll(/>([^<>]+)<\/a>/gu)].map(([, text]) => text),
+      order[lang],
+    );
+    assert.match(header, /ba-site-brand__part/u);
+  }
 });
