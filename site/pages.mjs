@@ -2,11 +2,11 @@
 import { BASE_REASONS, groupOf, kindOf } from "@basis-app/licenses";
 import { BASE } from "./apps.mjs";
 import { LAYERS, lockedOf, topsOf, treeOf } from "./model.mjs";
+import { site } from "./frame.mjs";
 import { PLATFORMS } from "./registry.mjs";
 import { licences, links, modules, reasons, systemReasons, texts } from "./texts.mjs";
 
 const SITE = "https://licenses.basis-app.de/";
-const NAMES = { de: ["DE", "Deutsch"], en: ["EN", "English"] };
 
 const escape = (text) =>
   String(text)
@@ -32,70 +32,30 @@ const size = (bytes, lang) => {
   return `${value.toLocaleString(lang, { maximumFractionDigits: value < 10 ? 1 : 0 })} ${unit}`;
 };
 
-/** Header and footer around a page. */
+const STYLES = ["tokens.css", "web.css", "manual.css", "style.css"];
+
+/** A page with the header and footer of the family. */
 function shell(lang, page, { title, description, main, script = false }, stamps) {
   const t = texts[lang];
+  const languages = { de: fileOf(page), en: `en/${fileOf(page)}` };
   const root = lang === "de" ? "" : "../";
-  const address = { de: `${SITE}${fileOf(page)}`, en: `${SITE}en/${fileOf(page)}` };
-  const other = lang === "de" ? "en" : "de";
-  const twin = (lang === "de" ? "en/" : "../") + fileOf(page);
-  const language = Object.keys(NAMES).map((code) =>
-    code === lang
-      ? `<span aria-current="true">${NAMES[code][0]}</span>`
-      : `<a href="${twin}" hreflang="${other}" lang="${other}" title="${NAMES[code][1]}">${NAMES[code][0]}</a>`,
-  );
-  const nav = Object.entries(t.nav).map(
-    ([id, label]) =>
-      `<a href="${fileOf(id) || "./"}"${id === page ? ' aria-current="page"' : ""}>${escape(label)}</a>`,
-  );
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)}</title>
-<meta name="description" content="${escape(description)}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${escape(title)}">
-<meta property="og:description" content="${escape(description)}">
-<meta property="og:image" content="https://basis-app.de/social/basis-app-licenses-${lang}.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${address[lang]}">
-<link rel="alternate" hreflang="de" href="${address.de}">
-<link rel="alternate" hreflang="en" href="${address.en}">
-<link rel="alternate" hreflang="x-default" href="${address.en}">
-<link rel="icon" href="${root}${stamps["logo.svg"]}" type="image/svg+xml">
-<link rel="stylesheet" href="${root}${stamps["tokens.css"]}">
-<link rel="stylesheet" href="${root}${stamps["web.css"]}">
-<link rel="stylesheet" href="${root}${stamps["style.css"]}">${script ? `\n<script type="module" src="${root}${stamps["search.js"]}"></script>` : ""}
-</head>
-<body class="ba-site">
-<a class="ba-site-skip" href="#content">${escape(t.skip)}</a>
-<header class="ba-site-header"><div class="ba-site-wrap ba-site-header__bar">
-  <a class="ba-site-brand" href="./"><img src="${root}${stamps["logo.svg"]}" alt="" width="32" height="32">${escape(t.brand)}</a>
-  <nav class="ba-site-nav" aria-label="${escape(t.navLabel)}">${nav.join("")}<a href="${links.family[lang]}">basis-app.de</a></nav>
-  <div class="ba-site-header__end"><div class="ba-site-language" role="group" aria-label="${escape(t.language)}">${language.join("")}</div></div>
-</div></header>
-<main id="content">
-${main}
-</main>
-<footer class="ba-site-footer"><div class="ba-site-wrap">
-  <div><p class="ba-site-brand">basis-app</p><p class="footer__note">${escape(t.belongs[0])}<a class="footer__family" href="${links.family[lang]}">${escape(t.belongs[1])}</a>${escape(t.belongs[2])}</p><p class="footer__note">${escape(t.footNote)}</p></div>
-  <div><h2>${escape(t.footFamily)}</h2><ul>
-    <li><a href="${links.family[lang]}">${escape(t.site)}</a></li>
-    <li><a href="${links.apt}">${escape(t.apt)}</a></li>
-    <li><a href="${links.releases}">${escape(t.releases)}</a></li>
-    <li><a href="${links.repository}">${escape(t.repository)}</a></li>
-    <li><a href="${links.support}">${escape(t.support)}</a></li>
-    <li><a href="${links.notice[lang]}">${escape(t.notice)}</a></li>
-    <li><a href="${links.privacy[lang]}">${escape(t.privacy)}</a></li>
-  </ul></div>
-</div></footer>
-</body>
-</html>
-`;
+  return site.page({
+    lang,
+    path: languages[lang],
+    languages,
+    title,
+    description,
+    main,
+    sections: Object.entries(t.nav).map(([id, text]) => ({
+      href: `${lang === "de" ? "" : "en/"}${fileOf(id)}`,
+      text,
+      current: id === page,
+    })),
+    styles: STYLES.map((name) => stamps[name]),
+    head: `<link rel="alternate" hreflang="x-default" href="${SITE}${languages.en}">
+${script ? `<script type="module" src="${root}${stamps["search.js"]}"></script>\n` : ""}`,
+    extra: escape(t.footNote),
+  });
 }
 
 let band = 0;
@@ -119,7 +79,12 @@ function bar(names) {
 
 /** What the colours mean: the usual three, and of the others those that are there. */
 function legend(names, t) {
-  const there = new Set(["permissive", "weak", "strong", ...names.map(({ licence }) => tone(licence))]);
+  const there = new Set([
+    "permissive",
+    "weak",
+    "strong",
+    ...names.map(({ licence }) => tone(licence)),
+  ]);
   const shown = TONES.filter((id) => there.has(id));
   return `<ul class="legend">${each(shown, (id) => `<li><span class="key tone-${id}">${sign(id)}</span>${escape(t.kinds[id].name)}: ${escape(t.kinds[id].short)}</li>`)}<li><a href="./#rule">${escape(t.legendLink)}</a></li></ul>`;
 }
@@ -138,8 +103,7 @@ export function chip(licence, t, count = "") {
   return `<span class="chip chip--${id}" title="${escape(`${name}: ${short}`)}"><b>${sign(id)}${escape(count)}</b><span>${escape(nameOf(licence, t))}</span></span>`;
 }
 
-const licenceOf = (part, t) =>
-  chip(part.licence, t);
+const licenceOf = (part, t) => chip(part.licence, t);
 
 /** The houses of the family as piles of layers, all on the same ground. */
 function street({ shown, ground }, t) {
@@ -169,7 +133,10 @@ const pileOf = (layers, t) =>
     ${chips(layers[id].licences, t)}
   </li>`,
   )}</ol>
-  ${legend(LAYERS.flatMap((id) => layers[id].licences), t)}`;
+  ${legend(
+    LAYERS.flatMap((id) => layers[id].licences),
+    t,
+  )}`;
 
 /** What is said about a part besides who needs it. */
 function reasonOf(part, lang) {
@@ -208,7 +175,13 @@ function table({ parts, list }, lang) {
   const t = texts[lang];
   const row = (part) => {
     const needed = part.neededBy.map((key) => parts.get(key).name);
-    const words = [part.name, part.version, part.licence, t.kinds[tone(part.licence)].name, t.layers[part.layer][0]].join(" ");
+    const words = [
+      part.name,
+      part.version,
+      part.licence,
+      t.kinds[tone(part.licence)].name,
+      t.layers[part.layer][0],
+    ].join(" ");
     const why = [...new Set(needed)].join(", ");
     const reason = reasonOf(part, lang);
     return `<tr data-words="${escape(words.toLowerCase())}">
@@ -267,7 +240,12 @@ function origin({ shown, ground }, lang) {
   <h3 class="ba-site-h3">${escape(t.originData)}</h3>
   <ul class="rows">${each(
     rows,
-    ({ name, source, repository, image }) => `<li><div><h4>${escape(name)}</h4>${quiet(`${t.built} ${dayOf(image.built, lang)}`)}</div>
+    ({
+      name,
+      source,
+      repository,
+      image,
+    }) => `<li><div><h4>${escape(name)}</h4>${quiet(`${t.built} ${dayOf(image.built, lang)}`)}</div>
   <div class="origin"><code>${escape(source)}</code><span>${codeOf(repository, image.commit)}</span><span class="quiet">${escape(image.scanned ? t.madeHere : t.fromImage)}</span></div></li>`,
   )}</ul>
   ${quiet(t.originNote)}
@@ -514,7 +492,9 @@ export function pages(data) {
     modules: (lang) => modulesPage(data, lang),
     sources: (lang) => sourcesPage(data, lang),
     sbom: (lang) => sbomPage(data, lang),
-    ...Object.fromEntries(data.shown.map((one) => [one.app.id, (lang) => appPage(one, lang, data.made)])),
+    ...Object.fromEntries(
+      data.shown.map((one) => [one.app.id, (lang) => appPage(one, lang, data.made)]),
+    ),
   };
   return Object.entries(make).flatMap(([id, page]) =>
     ["de", "en"].map((lang) => [

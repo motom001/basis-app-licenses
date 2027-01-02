@@ -1,7 +1,7 @@
 /* licenses.basis-app.de, after tokens.css and web.css of @basis-app/ui. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 124px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -41,11 +41,6 @@ html {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.ba-site .ba-site-nav {
-  flex-wrap: wrap;
-  justify-content: flex-end;
 }
 
 /* The three answers, as plain columns. */
@@ -644,36 +639,14 @@ html {
   padding-block: 6px;
 }
 
-.footer__note {
-  max-width: 320px;
-  margin-top: 8px;
-  font-size: 0.875rem;
-}
-
-.ba-site .ba-site-footer .footer__family {
-  text-decoration: underline;
-}
-
-@media (max-width: 760px) {
-  /* It scrolls away: two rows are too much of a small screen. */
-  .ba-site-header {
-    position: static;
-  }
-
+@media (max-width: 860px) {
+  /* The header scrolls away here. */
   html {
     scroll-padding-top: 16px;
   }
+}
 
-  .ba-site .ba-site-nav {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: flex-start;
-  }
-
-  .ba-site-header__end {
-    margin-inline-start: auto;
-  }
-
+@media (max-width: 760px) {
   .rows > li,
   .tower .layer {
     grid-template-columns: minmax(0, 1fr);

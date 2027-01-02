@@ -1,0 +1,24 @@
+name: CI
+
+# The checks of the family, from basis-app (docs/guides/ci.md there). The ruleset requires "CI / Gate".
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, labeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI
+    uses: motom001/basis-app/.github/workflows/node-ci.yml@c1abd354b02aa76e94cb71b7cd77eda4a1aa9a0e # workflows/v2.4.0
+    with:
+      checks-on-draft: false

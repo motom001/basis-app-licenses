@@ -18,10 +18,11 @@ import { PLATFORMS, readImage, readLock } from "./registry.mjs";
 import { programsOf, releasesOf } from "./sources.mjs";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
-const ui = (file) => fileURLToPath(import.meta.resolve(`@basis-app/ui/${file}`));
+const from = (file) => fileURLToPath(import.meta.resolve(`@basis-app/${file}`));
 const FILES = {
-  "tokens.css": ui("tokens.css"),
-  "web.css": ui("web.css"),
+  "tokens.css": from("ui/tokens.css"),
+  "web.css": from("ui/web.css"),
+  "manual.css": from("tooling/website/manual.css"),
   "style.css": at("style.css"),
   "search.js": at("search.js"),
   "logo.svg": at("logo.svg"),

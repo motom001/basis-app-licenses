@@ -2,9 +2,12 @@
 
 [English](README.md) · **Deutsch**
 
+[![Lizenz](https://img.shields.io/badge/Lizenz-Apache--2.0-blue)](LICENSE)
 [![Projekt unterstützen](https://img.shields.io/badge/Unterst%C3%BCtzen-GitHub_Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/motom001)
 
 Der Quellcode der freien Software, die in den Images der [Basis-App](https://github.com/motom001/basis-app)-Familie steckt und deren Lizenz das verlangt.
+
+Jede App mit ihren Teilen, Lizenzen und Quellen: **[licenses.basis-app.de](https://licenses.basis-app.de/)**. Hier ist der technische Teil.
 
 ## Was steckt drin?
 

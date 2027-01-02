@@ -9,10 +9,13 @@
   },
   "scripts": {
     "build": "node site/build.mjs",
-    "check": "node --test scripts/*.test.mjs site/*.test.mjs"
+    "check": "prettier --check . && oxlint && node --test scripts/*.test.mjs site/*.test.mjs"
   },
   "devDependencies": {
     "@basis-app/licenses": "0.0.1-next.202701011818",
-    "@basis-app/ui": "0.11.1-next.202701011558"
+    "@basis-app/tooling": "1.3.1-next.202701020926",
+    "@basis-app/ui": "^0.14.0",
+    "oxlint": "1.99.0",
+    "prettier": "^3.10.3"
   }
 }
