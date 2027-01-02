@@ -1,0 +1,30 @@
+name: Contributor terms
+
+# Whoever contributes for the first time agrees once to the contributor terms of the family (docs/contributor-terms.md
+# of basis-app). The end of the title check starts it, because GitHub blocks pull_request_target in public
+# repositories. A pull request of the maintainer or of Dependabot needs no run.
+on:
+  workflow_run:
+    workflows: [Title]
+    types: [completed]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+# No concurrency here: contributor-terms.yml sets it on its job, so that skipped runs replace none that waits.
+jobs:
+  terms:
+    name: Contributor terms
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login != github.repository_owner &&
+      github.event.workflow_run.actor.login != 'dependabot[bot]') ||
+      (github.event.issue.pull_request && (contains(github.event.comment.body, 'Developer Certificate of Origin') ||
+      github.event.comment.body == 'recheck'))
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: motom001/basis-app/.github/workflows/contributor-terms.yml@c1abd354b02aa76e94cb71b7cd77eda4a1aa9a0e # workflows/v2.4.0
